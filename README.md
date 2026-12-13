@@ -70,6 +70,12 @@ A comparação considerou principalmente as métricas da classe fraude.
 
 Os resultados mostram diferentes comportamentos entre os algoritmos. O Random Forest original apresentou o maior F1-score, enquanto o XGBoost alcançou o maior recall entre os modelos iniciais.
 
+#### Matriz de confusão
+
+A matriz de confusão permite visualizar os acertos e erros do modelo na classificação das transações, incluindo fraudes identificadas, fraudes não detectadas e falsos positivos.
+
+![Matriz de confusão](images/matriz_confusao.png)
+
 ### 3. Ajuste do limiar de decisão
 
 Foi realizado um experimento com o XGBoost para avaliar o impacto da alteração do limiar de decisão.
@@ -96,6 +102,12 @@ Resultados obtidos:
 - Average Precision: 0,8492.
 
 A curva Precision-Recall foi especialmente relevante devido ao forte desbalanceamento da base.
+
+#### Curvas ROC e Precision-Recall
+
+As duas curvas permitem analisar a capacidade de discriminação do modelo e o equilíbrio entre precisão e recall.
+
+![Curvas ROC e Precision-Recall](images/curva_roc.png)
 
 ### 5. Otimização com GridSearchCV
 
@@ -135,10 +147,17 @@ A análise considerou uma amostra de 1.000 transações e permitiu identificar a
 4. V10.
 5. V3.
 
-Foram utilizados dois gráficos:
+#### SHAP Bar Plot — Importância das variáveis
 
-- SHAP Bar Plot: importância média absoluta das variáveis.
-- SHAP Beeswarm: distribuição e direção das contribuições das variáveis.
+O gráfico apresenta a importância média absoluta de cada variável nas previsões do modelo, permitindo identificar quais tiveram maior influência.
+
+![SHAP Bar Plot - Importância das variáveis](images/shap_importancia.png)
+
+#### SHAP Beeswarm — Impacto das variáveis
+
+O gráfico apresenta a distribuição e a direção das contribuições das variáveis nas previsões, permitindo observar como seus valores influenciam a classificação do modelo.
+
+![SHAP Beeswarm - Impacto das variáveis](images/shap_beeswarm.png)
 
 Como as variáveis V1 a V28 passaram por transformação PCA, não é possível associá-las diretamente às características financeiras originais das transações.
 
