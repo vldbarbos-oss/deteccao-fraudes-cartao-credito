@@ -92,6 +92,7 @@ A redução do limiar aumentou a identificação de fraudes, mas também elevou 
 
 O experimento demonstrou a importância de equilibrar a detecção de fraudes e os alertas indevidos.
 
+
 ### 4. Avaliação do XGBoost
 
 Foram utilizadas as curvas ROC e Precision-Recall para avaliar a capacidade de classificação do modelo.
@@ -101,13 +102,19 @@ Resultados obtidos:
 - ROC AUC: 0,9810.
 - Average Precision: 0,8492.
 
-A curva Precision-Recall foi especialmente relevante devido ao forte desbalanceamento da base.
+A curva Precision-Recall é especialmente relevante devido ao forte desbalanceamento da base de dados.
 
-#### Curvas ROC e Precision-Recall
+#### Curva ROC
 
-As duas curvas permitem analisar a capacidade de discriminação do modelo e o equilíbrio entre precisão e recall.
+A curva ROC permite avaliar a capacidade do modelo de distinguir transações legítimas de fraudulentas, considerando diferentes limiares de decisão.
 
-![Curvas ROC e Precision-Recall](images/curva_roc.png)
+![Curva ROC](images/curva_roc.png)
+
+#### Curva Precision-Recall
+
+A curva Precision-Recall demonstra a relação entre precisão e recall em diferentes limiares de classificação. É particularmente importante em problemas com classes desbalanceadas.
+
+![Curva Precision-Recall](images/curva_precision_recall.png)
 
 ### 5. Otimização com GridSearchCV
 
